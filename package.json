@@ -1,0 +1,33 @@
+{
+  "name": "boatwala",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "sync:rider": "vite build --mode rider && cd mobile/rider && cap sync android",
+    "sync:captain": "vite build --mode captain && cd mobile/captain && cap sync android",
+    "apk:rider": "npm run sync:rider && cd mobile/rider/android && gradlew.bat assembleDebug",
+    "apk:captain": "npm run sync:captain && cd mobile/captain/android && gradlew.bat assembleDebug",
+    "apk": "npm run apk:rider && npm run apk:captain",
+    "open:rider": "cd mobile/rider && cap open android",
+    "open:captain": "cd mobile/captain && cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/core": "^9.2.0",
+    "lucide-react": "^1.94.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-react": "^6.3.1",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.4"
+  }
+}
